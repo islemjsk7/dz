@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Révolution Algérienne 1954–1962</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome (icônes) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* ===== COULEURS GLOBALES ===== */
+    body {
+      background-color: #f7f3ec;
+      font-family: 'Source Sans 3', sans-serif;
+      color: #1a1a1a;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background-color: #0d0d0d;
+      border-bottom: 3px solid #006233;
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      color: #c8a444 !important;
+    }
+
+    .nav-link {
+      color: #cccccc !important;
+      font-weight: 600;
+    }
+
+    .nav-link:hover {
+      color: #c8a444 !important;
+    }
+
+    /* ===== HERO (section d'accueil) ===== */
+    .hero {
+      background-color: #0d0d0d;
+      background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Algeria.svg/1200px-Flag_of_Algeria.svg.png');
+      background-size: cover;
+      background-position: center;
+      padding: 120px 0;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+    }
+
+    .hero h1 span {
+      color: #c8a444;
+    }
+
+    .hero .dates {
+      font-size: 1.3rem;
+      color: #c8a444;
+      letter-spacing: 5px;
+      margin: 15px 0;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .btn-hero {
+      background-color: #006233;
+      color: white;
+      padding: 12px 36px;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-hero:hover {
+      background-color: #c8a444;
+      color: #0d0d0d;
+    }
+
+    /* ===== BANDE DE STATISTIQUES ===== */
+    .stats-band {
+      background-color: #0d0d0d;
+      padding: 40px 0;
+      border-top: 4px solid #006233;
+      text-align: center;
+      color: white;
+    }
+
+    .stats-band .chiffre {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #c8a444;
+      font-weight: 900;
+      display: block;
+    }
+
+    .stats-band .label {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aaaaaa;
+    }
+
+    /* ===== TITRES DE SECTION ===== */
+    .titre-section {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #0d0d0d;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .sous-titre {
+      text-align: center;
+      color: #666666;
+      margin-bottom: 40px;
+    }
+
+    /* ligne décorative sous le titre */
+    .ligne-verte {
+      width: 60px;
+      height: 4px;
+      background-color: #006233;
+      margin: 10px auto 20px;
+      border-radius: 2px;
+    }
+
+    /* ===== SECTION CONTEXTE ===== */
+    #contexte {
+      background-color: white;
+      padding: 80px 0;
+    }
+
+    .carte-contexte {
+      border-left: 4px solid #006233;
+      background-color: #f7f3ec;
+      padding: 20px 24px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 20px;
+      transition: transform 0.25s;
+    }
+
+    .carte-contexte:hover {
+      transform: translateX(6px);
+    }
+
+    .carte-contexte h5 {
+      font-family: 'Playfair Display', serif;
+      color: #006233;
+      margin-bottom: 8px;
+    }
+
+    .carte-contexte p {
+      color: #444444;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    /* ===== SECTION CHRONOLOGIE ===== */
+    #debut {
+      background-color: #f7f3ec;
+      padding: 80px 0;
+    }
+
+    /* La ligne verticale au centre */
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: #006233;
+      transform: translateX(-50%);
+    }
+
+    /* Un événement à gauche */
+    .tl-gauche {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: calc(50% + 30px);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    /* Un événement à droite */
+    .tl-droite {
+      display: flex;
+      justify-content: flex-start;
+      padding-left: calc(50% + 30px);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    /* Le point sur la ligne */
+    .tl-point {
+      position: absolute;
+      left: 50%;
+      top: 20px;
+      width: 18px;
+      height: 18px;
+      background-color: #c8a444;
+      border: 3px solid #006233;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* La carte de l'événement */
+    .tl-carte {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px 24px;
+      max-width: 380px;
+      border-top: 3px solid #d21034;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.25s;
+    }
+
+    .tl-carte:hover {
+      transform: translateY(-4px);
+    }
+
+    .tl-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #d21034;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .tl-carte h5 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 8px;
+    }
+
+    .tl-carte p {
+      color: #555555;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Sur mobile : tout à droite */
+    @media (max-width: 767px) {
+      .timeline::before { left: 16px; }
+      .tl-gauche, .tl-droite {
+        justify-content: flex-start;
+        padding-left: 50px;
+        padding-right: 0;
+      }
+      .tl-point { left: 16px; }
+      .tl-carte { max-width: 100%; }
+    }
+
+    /* ===== SECTION PERSONNAGES ===== */
+    #personnages {
+      background-color: #0d0d0d;
+      padding: 80px 0;
+    }
+
+    #personnages .titre-section {
+      color: white;
+    }
+
+    #personnages .ligne-verte {
+      background-color: #c8a444;
+    }
+
+    #personnages .sous-titre {
+      color: #999999;
+    }
+
+    /* Carte personnage */
+    .carte-perso {
+      background-color: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      height: 100%;
+      transition: transform 0.3s;
+    }
+
+    .carte-perso:hover {
+      transform: translateY(-6px);
+    }
+
+    .perso-haut {
+      background-color: #111111;
+      border-bottom: 2px solid #006233;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .perso-avatar {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background-color: #006233;
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .perso-nom {
+      font-family: 'Playfair Display', serif;
+      color: #c8a444;
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .perso-role {
+      color: #888888;
+      font-size: 0.82rem;
+      margin: 0;
+    }
+
+    .perso-bas {
+      padding: 20px 24px;
+    }
+
+    .perso-bas p {
+      color: #bbbbbb;
+      font-size: 0.93rem;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .perso-badge {
+      display: inline-block;
+      background-color: rgba(0, 98, 51, 0.2);
+      color: #6ecf96;
+      border: 1px solid rgba(0, 98, 51, 0.5);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    /* ===== MODALS (fenêtres popup) ===== */
+    .modal-content {
+      background-color: #141414;
+      color: #eeeeee;
+      border: 1px solid #333333;
+    }
+
+    .modal-header {
+      border-bottom: 2px solid #006233;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      color: #c8a444;
+    }
+
+    .modal-body p {
+      color: #cccccc;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .modal-footer {
+      border-top: 1px solid #222222;
+    }
+
+    .btn-close {
+      filter: invert(1);
+    }
+
+    /* ===== CITATION ===== */
+    .citation-band {
+      background-color: #006233;
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .citation-band blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: white;
+      font-style: italic;
+      max-width: 750px;
+      margin: 0 auto 16px;
+      line-height: 1.5;
+    }
+
+    .citation-band cite {
+      color: #c8a444;
+      font-size: 1rem;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* ===== SECTION INDEPENDANCE ===== */
+    #independance {
+      background-color: white;
+      padding: 80px 0;
+    }
+
+    .bloc-accord {
+      background-color: #f0f7f3;
+      border: 1px solid #b8ddc7;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      height: 100%;
+    }
+
+    .bloc-accord .icone {
+      font-size: 2.5rem;
+      color: #006233;
+      margin-bottom: 12px;
+    }
+
+    .bloc-accord h4 {
+      font-family: 'Playfair Display', serif;
+      color: #0d0d0d;
+      margin-bottom: 10px;
+    }
+
+    .bloc-accord p {
+      color: #555555;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: #0d0d0d;
+      color: #aaaaaa;
+      padding: 40px 0 20px;
+      border-top: 3px solid #006233;
+    }
+
+    footer h6 {
+      color: #c8a444;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 12px;
+    }
+
+    footer a {
+      color: #888888;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #c8a444;
+    }
+
+    footer .copy {
+      border-top: 1px solid #222222;
+      padding-top: 20px;
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* ===== BOUTON RETOUR EN HAUT ===== */
+    #boutonHaut {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 46px;
+      height: 46px;
+      background-color: #006233;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 500;
+    }
+
+    #boutonHaut:hover {
+      background-color: #c8a444;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ===== BOUTON RETOUR EN HAUT ===== -->
+<button id="boutonHaut" title="Retour en haut">
+  <i class="fa fa-arrow-up"></i>
+</button>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      <i class="fa fa-star-and-crescent me-2"></i>Révolution Algérienne
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#contexte">Contexte</a></li>
+        <li class="nav-item"><a class="nav-link" href="#debut">Chronologie</a></li>
+        <li class="nav-item"><a class="nav-link" href="#personnages">Personnages</a></li>
+        <li class="nav-item"><a class="nav-link" href="#independance">Indépendance</a></li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="container">
+    <h1>La <span>Révolution</span> Algérienne</h1>
+    <p class="dates">1954 — 1962</p>
+    <p>Une guerre de libération nationale qui transforma l'Algérie colonisée en nation souveraine,
+    au prix de sacrifices immenses portés par tout un peuple.</p>
+    <a href="#contexte" class="btn-hero">
+      Découvrir l'histoire <i class="fa fa-arrow-down ms-2"></i>
+    </a>
+  </div>
+</header>
+
+<!-- ===== STATISTIQUES ===== -->
+<section class="stats-band">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3">
+        <span class="chiffre">7</span>
+        <span class="label">Années de guerre</span>
+      </div>
+      <div class="col-6 col-md-3">
+        <span class="chiffre">1 500 000</span>
+        <span class="label">Martyrs algériens</span>
+      </div>
+      <div class="col-6 col-md-3">
+        <span class="chiffre">1954</span>
+        <span class="label">Début de la révolution</span>
+      </div>
+      <div class="col-6 col-md-3">
+        <span class="chiffre">1962</span>
+        <span class="label">Indépendance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTEXTE ===== -->
+<section id="contexte">
+  <div class="container">
+
+    <h2 class="titre-section">Contexte historique</h2>
+    <div class="ligne-verte"></div>
+    <p class="sous-titre">Plus d'un siècle de colonisation française précède la naissance du mouvement de libération.</p>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="carte-contexte">
+          <h5><i class="fa fa-flag me-2"></i>La colonisation (1830–1954)</h5>
+          <p>En juillet 1830, la France envahit l'Algérie. La résistance armée du peuple algérien dure des décennies, mais la colonisation s'installe durablement. Les Algériens sont privés de leurs terres, de leurs droits civiques et de leur identité culturelle.</p>
+        </div>
+        <div class="carte-contexte">
+          <h5><i class="fa fa-people-group me-2"></i>Les inégalités sociales</h5>
+          <p>La population algérienne — plus de 8 millions de personnes — vit dans la pauvreté et l'exclusion, pendant qu'un million de colons européens bénéficient de tous les droits. Cette injustice profonde alimentera la volonté de libération.</p>
+        </div>
+        <div class="carte-contexte">
+          <h5><i class="fa fa-lightbulb me-2"></i>La montée du nationalisme</h5>
+          <p>Des figures comme Messali Hadj et Ferhat Abbas portent les premières revendications nationalistes dès les années 1920–1930. Les massacres du 8 mai 1945 à Sétif marquent un tournant : la lutte armée devient inévitable.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="carte-contexte">
+          <h5><i class="fa fa-building-columns me-2"></i>Naissance du FLN</h5>
+          <p>Le Front de Libération Nationale (FLN) est fondé en 1954 par les "neuf chefs historiques". Son objectif est clair : l'indépendance totale de l'Algérie par tous les moyens nécessaires, y compris la lutte armée coordonnée à l'échelle nationale.</p>
+        </div>
+        <div class="carte-contexte">
+          <h5><i class="fa fa-globe me-2"></i>Le contexte international</h5>
+          <p>L'après-guerre de 1945 voit émerger un vent de décolonisation mondial. La défaite française à Dien Bien Phu (1954) au Vietnam affaiblit le prestige colonial de la France et encourage les mouvements de libération à travers le monde.</p>
+        </div>
+        <div class="carte-contexte">
+          <h5><i class="fa fa-scroll me-2"></i>Les revendications du peuple</h5>
+          <p>Le peuple algérien réclame la reconnaissance de sa langue arabe et berbère, le droit à la citoyenneté, la restitution des terres confisquées, et surtout la souveraineté nationale — autant de droits fondamentaux niés depuis 1830.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CHRONOLOGIE ===== -->
+<section id="debut">
+  <div class="container">
+
+    <h2 class="titre-section">Chronologie de la révolution</h2>
+    <div class="ligne-verte"></div>
+    <p class="sous-titre">Les grandes étapes d'une guerre de libération nationale.</p>
+
+    <div class="timeline">
+
+      <div class="tl-gauche">
+        <div class="tl-point"></div>
+        <div class="tl-carte">
+          <div class="tl-date">1 Novembre 1954</div>
+          <h5>La Nuit de Toussaint</h5>
+          <p>Le FLN déclenche simultanément plus de 70 attaques à travers le territoire algérien. La proclamation du 1er novembre appelle le peuple à se soulever pour l'indépendance.</p>
+        </div>
+      </div>
+
+      <div class="tl-droite">
+        <div class="tl-point"></div>
+        <div class="tl-carte">
+          <div class="tl-date">1956</div>
+          <h5>Le Congrès de la Soummam</h5>
+          <p>Réuni en Kabylie le 20 août 1956, ce congrès fondateur structure politiquement et militairement la révolution. Il crée le CNRA et le CCE, et pose les bases d'un État algérien futur.</p>
+        </div>
+      </div>
+
+      <div class="tl-gauche">
+        <div class="tl-point"></div>
+        <div class="tl-carte">
+          <div class="tl-date">1957</div>
+          <h5>La Bataille d'Alger</h5>
+          <p>Le général Massu et la 10e division parachutiste investissent Alger pour démanteler les réseaux du FLN urbain. La résistance des moudjahidines et des civils devient un symbole mondial.</p>
+        </div>
+      </div>
+
+      <div class="tl-droite">
+        <div class="tl-point"></div>
+        <div class="tl-carte">
+          <div class="tl-date">1958</div>
+          <h5>Le GPRA</h5>
+          <p>Le Gouvernement Provisoire de la République Algérienne (GPRA) est constitué au Caire. Ferhat Abbas en est le premier président. Il représente l'Algérie sur la scène internationale.</p>
+        </div>
+      </div>
+
+      <div class="tl-gauche">
+        <div class="tl-point"></div>
+        <div class="tl-carte">
+          <div class="tl-date">19 Mars 1962</div>
+          <h5>Les Accords d'Évian</h5>
+          <p>Signés entre la France et le GPRA, ces accords mettent officiellement fin aux hostilités. Ils reconnaissent l'indépendance de l'Algérie et ouvrent la voie au référendum du 1er juillet 1962.</p>
+        </div>
+      </div>
+
+      <div class="tl-droite">
+        <div class="tl-point"></div>
+        <div class="tl-carte">
+          <div class="tl-date">5 Juillet 1962</div>
+          <h5>L'Indépendance !</h5>
+          <p>L'Algérie est officiellement proclamée indépendante. Des millions d'Algériens fêtent dans les rues une victoire arrachée au prix de sacrifices immenses. La République Algérienne est née.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERSONNAGES ===== -->
+<section id="personnages">
+  <div class="container">
+
+    <h2 class="titre-section">Figures historiques</h2>
+    <div class="ligne-verte"></div>
+    <p class="sous-titre">Les hommes et femmes qui ont porté la révolution.</p>
+
+    <div class="row g-4">
+
+      <!-- Ahmed Ben Bella -->
+      <div class="col-lg-4 col-md-6">
+        <div class="carte-perso" data-bs-toggle="modal" data-bs-target="#modalBenBella">
+          <div class="perso-haut">
+            <div class="perso-avatar">AB</div>
+            <div>
+              <p class="perso-nom">Ahmed Ben Bella</p>
+              <p class="perso-role">Chef historique du FLN</p>
+            </div>
+          </div>
+          <div class="perso-bas">
+            <p>Né à Maghnia en 1916, Ben Bella est l'un des neuf chefs fondateurs du FLN. Arrêté en 1956, il sera le premier président de l'Algérie indépendante en 1962.</p>
+            <span class="perso-badge">1er Président d'Algérie</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Larbi Ben M'hidi -->
+      <div class="col-lg-4 col-md-6">
+        <div class="carte-perso" data-bs-toggle="modal" data-bs-target="#modalBenMhidi">
+          <div class="perso-haut">
+            <div class="perso-avatar" style="background-color: #d21034;">LB</div>
+            <div>
+              <p class="perso-nom">Larbi Ben M'hidi</p>
+              <p class="perso-role">Chef militaire & martyr</p>
+            </div>
+          </div>
+          <div class="perso-bas">
+            <p>Figure emblématique de la révolution, il coordonne la grève des huit jours en 1957 lors de la Bataille d'Alger. Arrêté par les parachutistes, il est assassiné en mars 1957.</p>
+            <span class="perso-badge" style="background-color: rgba(210,16,52,0.2); color: #f77777; border-color: rgba(210,16,52,0.4);">Martyr de la révolution</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Didouche Mourad -->
+      <div class="col-lg-4 col-md-6">
+        <div class="carte-perso" data-bs-toggle="modal" data-bs-target="#modalDidouche">
+          <div class="perso-haut">
+            <div class="perso-avatar" style="background-color: #c8a444; color: #111;">DM</div>
+            <div>
+              <p class="perso-nom">Didouche Mourad</p>
+              <p class="perso-role">Fondateur du FLN</p>
+            </div>
+          </div>
+          <div class="perso-bas">
+            <p>Militant nationaliste de la première heure, il est l'un des neuf chefs historiques du FLN. Il tombe au combat en janvier 1955 dans la région de Constantine, à seulement 26 ans.</p>
+            <span class="perso-badge" style="background-color: rgba(200,164,68,0.15); color: #d4a843; border-color: rgba(200,164,68,0.4);">Chef historique</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Krim Belkacem -->
+      <div class="col-lg-4 col-md-6">
+        <div class="carte-perso" data-bs-toggle="modal" data-bs-target="#modalKrim">
+          <div class="perso-haut">
+            <div class="perso-avatar" style="background-color: #2d6a8f;">KB</div>
+            <div>
+              <p class="perso-nom">Krim Belkacem</p>
+              <p class="perso-role">Négociateur des Accords d'Évian</p>
+            </div>
+          </div>
+          <div class="perso-bas">
+            <p>Originaire de Kabylie, il dirige l'ALN dans la Wilaya III et joue un rôle clé au Congrès de la Soummam. Il signe les Accords d'Évian au nom du GPRA en 1962.</p>
+            <span class="perso-badge" style="background-color: rgba(45,106,143,0.2); color: #7ab8d8; border-color: rgba(45,106,143,0.4);">Signataire d'Évian</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Djamila Bouhired -->
+      <div class="col-lg-4 col-md-6">
+        <div class="carte-perso" data-bs-toggle="modal" data-bs-target="#modalDjamila">
+          <div class="perso-haut">
+            <div class="perso-avatar" style="background-color: #7b3fa0;">DJ</div>
+            <div>
+              <p class="perso-nom">Djamila Bouhired</p>
+              <p class="perso-role">Moudjahida & icône</p>
+            </div>
+          </div>
+          <div class="perso-bas">
+            <p>Résistante emblématique de la Bataille d'Alger. Arrêtée, torturée et condamnée à mort, sa cause soulève l'opinion internationale. Elle devient un symbole de la lutte des femmes.</p>
+            <span class="perso-badge" style="background-color: rgba(123,63,160,0.2); color: #c389e8; border-color: rgba(123,63,160,0.4);">Héroïne nationale</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hocine Aït Ahmed -->
+      <div class="col-lg-4 col-md-6">
+        <div class="carte-perso" data-bs-toggle="modal" data-bs-target="#modalAitAhmed">
+          <div class="perso-haut">
+            <div class="perso-avatar" style="background-color: #5a7a30;">HA</div>
+            <div>
+              <p class="perso-nom">Hocine Aït Ahmed</p>
+              <p class="perso-role">Chef historique & opposant</p>
+            </div>
+          </div>
+          <div class="perso-bas">
+            <p>L'un des neuf chefs fondateurs du FLN, originaire de Kabylie. Figure de la résistance et de la démocratie, il fonde le FFS en 1963 et combat toute sa vie pour les libertés du peuple algérien.</p>
+            <span class="perso-badge">Chef historique du FLN</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODALS PERSONNAGES ===== -->
+
+<div class="modal fade" id="modalBenBella" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Ahmed Ben Bella (1916–2012)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Ahmed Ben Bella naît le 25 décembre 1916 à Maghnia. Militant au PPA puis au MTLD, il devient l'un des fondateurs du FLN en 1954.</p>
+        <p>En octobre 1956, son avion est détourné par les Français alors qu'il se rendait au Maroc, et il est emprisonné jusqu'en 1962. Libéré à l'indépendance, il est élu premier président de la République Algérienne en septembre 1962.</p>
+        <p>Renversé par Boumédiène en 1965, il reste un symbole de la génération fondatrice. Il meurt le 11 avril 2012, à 95 ans.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalBenMhidi" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Larbi Ben M'hidi (1923–1957)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Mohamed Larbi Ben M'hidi naît le 23 février 1923 à Aïn M'lila. Il s'engage très jeune dans le mouvement nationaliste et devient l'un des neuf chefs historiques du 1er novembre 1954.</p>
+        <p>Responsable de la zone autonome d'Alger, il organise la grève des huit jours en 1957. Il est arrêté le 23 février 1957 par les parachutistes du général Massu, puis assassiné.</p>
+        <p>Il reste l'une des figures les plus admirées de la révolution, symbole de dignité et d'intégrité.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalDidouche" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Didouche Mourad (1927–1955)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Né en 1927 à Alger, Didouche Mourad rejoint le mouvement nationaliste dès son adolescence. Membre fondateur du FLN, il est responsable de la Wilaya II lors du déclenchement de la révolution.</p>
+        <p>Il tombe au combat le 18 janvier 1955, lors d'une embuscade près de Constantine. Il n'avait que 26 ans.</p>
+        <p>L'université de Constantine porte son nom, tout comme plusieurs rues et établissements à travers l'Algérie.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalKrim" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Krim Belkacem (1922–1970)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Né en 1922 en Kabylie, Krim Belkacem est chef maquisard dans les montagnes kabyles dès 1947, condamné à mort par contumace par les autorités françaises.</p>
+        <p>Il joue un rôle central dans l'organisation du Congrès de la Soummam en 1956. En 1962, il signe les Accords d'Évian au nom du GPRA algérien.</p>
+        <p>Il est assassiné à Francfort en 1970. Il reste une figure incontournable de l'histoire algérienne.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalDjamila" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Djamila Bouhired (née en 1935)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Née en 1935 à Alger, Djamila Bouhired rejoint le FLN dès ses débuts. Lors de la Bataille d'Alger en 1957, elle transporte des messages et participe aux actions du réseau urbain du FLN.</p>
+        <p>Grièvement blessée et arrêtée en 1957, elle subit des tortures et est condamnée à mort. Sa cause soulève une indignation internationale immense et sa peine est commuée.</p>
+        <p>Elle est libérée à l'indépendance et devient un symbole mondial de la résistance anticoloniale. Elle est toujours en vie aujourd'hui.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalAitAhmed" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Hocine Aït Ahmed (1926–2015)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Né le 20 août 1926 en Kabylie, Hocine Aït Ahmed est l'un des neuf chefs historiques qui déclenchent la révolution le 1er novembre 1954. Délégué du FLN à l'ONU, il défend la cause algérienne sur la scène internationale.</p>
+        <p>Après l'indépendance, refusant le parti unique, il fonde le Front des Forces Socialistes (FFS) en 1963. Arrêté et condamné à mort, sa peine est commuée grâce à une mobilisation internationale.</p>
+        <p>Il meurt le 23 décembre 2015 à Lausanne, laissant le souvenir d'un homme d'une intégrité absolue, fidèle jusqu'au bout à ses idéaux.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CITATION ===== -->
+<section class="citation-band">
+  <div class="container">
+    <blockquote>
+      "Nous avons lancé la révolution avec 6 hommes et un fusil. L'Algérie, elle, a répondu avec un million de martyrs."
+    </blockquote>
+    <cite>— Hocine Aït Ahmed</cite>
+  </div>
+</section>
+
+<!-- ===== INDEPENDANCE ===== -->
+<section id="independance">
+  <div class="container">
+
+    <h2 class="titre-section">L'Indépendance</h2>
+    <div class="ligne-verte"></div>
+    <p class="sous-titre">Le 5 juillet 1962, au terme de 7 ans de guerre, l'Algérie devient libre.</p>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="bloc-accord">
+          <div class="icone"><i class="fa fa-handshake"></i></div>
+          <h4>Les Accords d'Évian</h4>
+          <p>Signés le 19 mars 1962 entre la France et le GPRA, ils mettent fin aux hostilités et reconnaissent le droit à l'autodétermination du peuple algérien.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="bloc-accord">
+          <div class="icone"><i class="fa fa-check-to-slot"></i></div>
+          <h4>Le Référendum du 1er juillet</h4>
+          <p>Le peuple algérien vote massivement pour l'indépendance : 99,72 % des voix en faveur de la liberté. Le résultat est proclamé le 3 juillet 1962.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="bloc-accord">
+          <div class="icone"><i class="fa fa-star-and-crescent"></i></div>
+          <h4>Le 5 juillet 1962</h4>
+          <p>L'indépendance est officiellement proclamée. Des millions d'Algériens envahissent les rues pour fêter la naissance de la République Algérienne Démocratique et Populaire.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-dark text-white text-center p-4 mt-5">
+  <p class="mb-0">الجزائر حرة — Copyright &copy; 2026</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Bouton retour en haut
+  // On récupère le bouton
+  var boutonHaut = document.getElementById('boutonHaut');
+
+  // Quand l'utilisateur scrolle, on affiche ou cache le bouton
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 400) {
+      boutonHaut.style.display = 'flex';
+    } else {
+      boutonHaut.style.display = 'none';
+    }
+  });
+
+  // Quand on clique sur le bouton, on remonte en haut
+  boutonHaut.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
